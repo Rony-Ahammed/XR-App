@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>GeoAR.js demo</title>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-look-at-component@1.0.0/dist/aframe-look-at-component.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar-nft.js"></script>
+  </head>
+
+  <body>
+    <a-scene
+      vr-mode-ui="enabled: false"
+      arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false;"
+    >
+      <a-asset-item id="tree" src="3d_location/scene.gltf"> </a-asset-item>
+
+     <a-entity
+        look-at="[gps-camera]"
+        position="0 50 0"
+        scale="5 5 5"
+        rotation="0 0 0"
+        gltf-model="#tree"
+        gps-entity-place="latitude: 53.2296993; longitude: -4.1280637;"
+      >
+      </a-entity>
+
+      <a-text
+        value="PureGym Bangor Wales"
+        look-at="[gps-camera]"
+        position="0 46 0"
+        align="center"
+        scale="30 30 30"
+        color="#991006"
+        gps-entity-place="latitude: 53.2296993; longitude: -4.1280637;"
+      >
+      </a-text>
+
+      <a-camera gps-camera rotation-reader></a-camera>
+    </a-scene>
+  </body>
+</html>
